@@ -1,0 +1,178 @@
+/* CBT TKA - SMP Islam Nurussalam Al-Khoir Sukoharjo */
+
+body {
+  background-color: #f4f7f5;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(11, 122, 67, 0.06) 0%, transparent 45%),
+    radial-gradient(circle at 80% 80%, rgba(250, 204, 21, 0.08) 0%, transparent 45%),
+    radial-gradient(#0b7a431a 1.2px, transparent 1.2px);
+  background-size: 100% 100%, 100% 100%, 24px 24px;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+.header-green {
+  background: linear-gradient(135deg, #0b7a43 0%, #075930 100%);
+}
+
+.no-select {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+@keyframes pulseDot {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(0.85);
+  }
+}
+
+.live-dot {
+  animation: pulseDot 1.4s infinite ease-in-out;
+}
+
+/* === GAYA GAMBAR PADA SOAL === */
+.soal-img-wrap {
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 10px;
+  text-align: center;
+}
+
+.soal-img {
+  max-height: 360px;
+  max-width: 100%;
+  margin: 0 auto;
+  border-radius: 8px;
+  object-fit: contain;
+  cursor: zoom-in;
+  transition: transform 0.15s ease;
+}
+
+.soal-img:hover {
+  transform: scale(1.01);
+}
+
+/* === GAYA SOAL MENJODOHKAN / MENGHUBUNGKAN === */
+.jodoh-wrap {
+  position: relative;
+}
+
+.jodoh-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.jodoh-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+  position: relative;
+  z-index: 10;
+}
+
+@media (max-width: 640px) {
+  .jodoh-grid {
+    gap: 1.5rem;
+  }
+}
+
+.jodoh-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 2px solid #e5e7eb;
+  background: #ffffff;
+  transition: all 0.15s ease;
+  cursor: pointer;
+}
+
+.jodoh-card:hover {
+  border-color: #10b981;
+  background: #f0fdf4;
+}
+
+.jodoh-card.is-selected {
+  border-color: #0b7a43;
+  background: #ecfdf5;
+  box-shadow: 0 0 0 3px rgba(11, 122, 67, 0.22);
+}
+
+.jodoh-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  border: 2px solid #9ca3af;
+  background: #ffffff;
+  flex-shrink: 0;
+}
+
+/* === GAYA KHUSUS CETAK KARTU PESERTA (KERTAS A4, 2 KOLOM) === */
+.kartu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.kartu-peserta {
+  background: #ffffff;
+  border: 1.5px dashed #0b7a43;
+  border-radius: 10px;
+  overflow: hidden;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.kartu-header {
+  background: linear-gradient(135deg, #0b7a43 0%, #075930 100%);
+  color: #ffffff;
+  border-bottom: 3px solid #facc15;
+  padding: 8px 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 10mm;
+  }
+  body {
+    background: #ffffff !important;
+    background-image: none !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  #printArea {
+    display: block !important;
+    position: static !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .kartu-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 10px !important;
+  }
+  .kartu-peserta {
+    box-shadow: none !important;
+  }
+}
