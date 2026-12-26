@@ -40,15 +40,15 @@
       <form id="formSiswa" onsubmit="handleLoginSiswa(event)" class="p-6 space-y-4">
         <div>
           <label class="block text-xs font-bold text-gray-600 mb-1">NISN</label>
-          <input id="inNisn" required autocomplete="off" class="w-full border rounded-lg px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-emerald-600" placeholder="Contoh: 0091234561">
+          <input id="inNisn" required autocomplete="off" class="w-full border rounded-lg px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-emerald-600" placeholder="">
         </div>
         <div>
           <label class="block text-xs font-bold text-gray-600 mb-1">KODE UJIAN (TOKEN)</label>
-          <input id="inToken" required autocomplete="off" class="w-full border rounded-lg px-3 py-2.5 uppercase focus:outline-none focus:ring-2 focus:ring-emerald-600" placeholder="LIT2026 / NUM2026">
+          <input id="inToken" required autocomplete="off" class="w-full border rounded-lg px-3 py-2.5 uppercase focus:outline-none focus:ring-2 focus:ring-emerald-600" placeholder="">
         </div>
         <div>
           <label class="block text-xs font-bold text-gray-600 mb-1">PASSWORD</label>
-          <input id="inPass" type="password" required class="w-full border rounded-lg px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-emerald-600" placeholder="Masukkan password">
+          <input id="inPass" type="password" required class="w-full border rounded-lg px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-emerald-600" placeholder="">
         </div>
         <button id="btnLoginSiswa" type="submit" class="w-full bg-emerald-700 hover:bg-emerald-800 disabled:opacity-60 text-white font-bold py-3 rounded-lg transition">MASUK UNTUK MENGERJAKAN</button>
       </form>
@@ -56,11 +56,11 @@
       <form id="formProktor" onsubmit="handleLoginProktor(event)" class="p-6 space-y-4 hidden">
         <div>
           <label class="block text-xs font-bold text-gray-600 mb-1">USERNAME PROKTOR</label>
-          <input id="pUser" required autocomplete="off" class="w-full border rounded-lg px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-emerald-600" placeholder="proktor">
+          <input id="pUser" required autocomplete="off" class="w-full border rounded-lg px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-emerald-600" placeholder="">
         </div>
         <div>
           <label class="block text-xs font-bold text-gray-600 mb-1">PASSWORD</label>
-          <input id="pPass" type="password" required class="w-full border rounded-lg px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-emerald-600" placeholder="Password proktor">
+          <input id="pPass" type="password" required class="w-full border rounded-lg px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-emerald-600" placeholder="">
         </div>
         <button id="btnLoginProktor" type="submit" class="w-full bg-amber-500 hover:bg-amber-600 disabled:opacity-60 text-white font-bold py-3 rounded-lg transition">MASUK PANEL PROKTOR</button>
       </form>
